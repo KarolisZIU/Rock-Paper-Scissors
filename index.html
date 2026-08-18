@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let humanScore = 0;
+      let computerScore = 0;
+      function getComputerChoice() {
+        computerChoice = Math.floor(Math.random() * 3);
+        if (computerChoice == 0) {
+          return "Rock";
+        } else if (computerChoice == 1) {
+          return "Paper";
+        } else if (computerChoice == 2) {
+          return "Scissors";
+        }
+      }
+
+      function getHumanChoice() {
+        humanChoice = prompt("Choose Rock, Paper or Scissors");
+        const humanChoiceFirstLetter = humanChoice[0].toUpperCase();
+        const humanChoiceRest = humanChoice.slice(1).toLowerCase();
+
+        return humanChoiceFirstLetter + humanChoiceRest;
+      }
+
+      function playRound(humanChoice, computerChoice) {
+        if (humanChoice == computerChoice) {
+          console.log("Its a draw! You both picked " + humanChoice + "!");
+        } else if (humanChoice == "Paper" && computerChoice == "Scissors") {
+          console.log("You lose! Scissors beat Paper!");
+          computerScore++;
+        } else if (humanChoice == "Paper" && computerChoice == "Rock") {
+          console.log("You win! Paper beats Rock!");
+          humanScore++;
+        } else if (humanChoice == "Rock" && computerChoice == "Paper") {
+          console.log("You lose! Paper beats Rock!");
+          computerScore++;
+        } else if (humanChoice == "Rock" && computerChoice == "Scissors") {
+          console.log("You win! Rock beats Scissors!");
+          humanScore++;
+        } else if (humanChoice == "Scissors" && computerChoice == "Paper") {
+          console.log("You win! Scissors beat paper!");
+          humanScore++;
+        } else if (humanChoice == "Scissors" && computerChoice == "Rock") {
+          console.log("You lose! Rock beats Scissors!");
+          computerScore++;
+        }
+      }
+
+      const humanSelection = getHumanChoice();
+      const computerSelection = getComputerChoice();
+
+      playRound(humanSelection, computerSelection);
+    </script>
+  </body>
+</html>
